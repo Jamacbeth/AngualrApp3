@@ -24,4 +24,8 @@ private apiUrl = 'http://localhost:8080/book-api/api.php';
   addBook(book: Book): Observable<any> {
     return this.http.post(this.apiUrl, book);
   }
+
+  deleteBook(id: number): Observable<any> {
+    return this.http.delete(`${this.apiUrl}?id=${id}`);
+  }
 }
